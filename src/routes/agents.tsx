@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { agentsQuery } from "@/lib/api/queries";
 import { PageHeader } from "@/components/site/page-header";
