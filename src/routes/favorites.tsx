@@ -31,8 +31,8 @@ function FavoritesPage() {
               className="group relative overflow-hidden rounded-xl border border-border/60 bg-surface"
             >
               <Link
-                to={`/${it.kind}/$uuid`}
-                params={{ uuid: it.uuid }}
+                to={KIND_TO_ROUTE[it.kind] as never}
+                params={{ uuid: it.uuid } as never}
                 className="block"
               >
                 <div className="aspect-square bg-background/40 p-3">
