@@ -34,7 +34,7 @@ function SearchPage() {
 
   const hits = useMemo<Record<string, Hit[]>>((): Record<string, Hit[]> => {
     const term = debounced.trim().toLowerCase();
-    if (!term) return {};
+    if (!term) return {} as Record<string, Hit[]>;
     const match = <T extends { uuid: string; displayName: string }>(
       items: T[] | undefined,
       kind: string,
