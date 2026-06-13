@@ -32,7 +32,7 @@ function SearchPage() {
   const buddies = useQuery(buddiesQuery());
   const cards = useQuery(playerCardsQuery());
 
-  const hits = useMemo<Record<string, Hit[]>>(() => {
+  const hits = useMemo<Record<string, Hit[]>>((): Record<string, Hit[]> => {
     const term = debounced.trim().toLowerCase();
     if (!term) return {};
     const match = <T extends { uuid: string; displayName: string }>(
