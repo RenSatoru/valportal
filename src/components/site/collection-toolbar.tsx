@@ -1,4 +1,5 @@
 import { Search } from "lucide-react";
+import { formatNumber } from "@/lib/format";
 
 interface Props {
   query: string;
@@ -45,7 +46,7 @@ export function CollectionToolbar({
         ))}
       </select>
       <div className="text-xs text-muted-foreground tabular-nums">
-        {filtered.toLocaleString()} / {total.toLocaleString()}
+        {formatNumber(filtered)} / {formatNumber(total)}
       </div>
     </div>
   );

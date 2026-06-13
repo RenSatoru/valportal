@@ -54,6 +54,7 @@ export interface Weapon extends BaseItem {
 export interface WeaponSkin extends BaseItem {
   themeUuid?: string;
   contentTierUuid?: string | null;
+  assetPath?: string;
   wallpaper?: string | null;
   chromas?: Array<{
     uuid: string;
@@ -61,12 +62,16 @@ export interface WeaponSkin extends BaseItem {
     displayIcon?: string | null;
     fullRender?: string | null;
     swatch?: string | null;
+    streamedVideo?: string | null;
+    assetPath?: string;
   }>;
   levels?: Array<{
     uuid: string;
     displayName: string;
     levelItem?: string | null;
     displayIcon?: string | null;
+    streamedVideo?: string | null;
+    assetPath?: string;
   }>;
 }
 

@@ -6,6 +6,7 @@ import { CollectionToolbar } from "@/components/site/collection-toolbar";
 import { ErrorState, EmptyState } from "@/components/site/error-state";
 import { Pagination } from "@/components/site/pagination";
 import { useCollection } from "@/hooks/use-collection";
+import { formatDate } from "@/lib/format";
 
 export const Route = createFileRoute("/seasons")({
   head: () => ({
@@ -21,8 +22,6 @@ export const Route = createFileRoute("/seasons")({
   loader: ({ context }) => context.queryClient.ensureQueryData(seasonsQuery()),
   component: SeasonsPage,
 });
-
-const fmt = (s?: string) => (s ? new Date(s).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "—");
 
 function SeasonsPage() {
   const { data, isLoading, error, refetch } = useQuery(seasonsQuery());
@@ -67,8 +66,8 @@ function SeasonsPage() {
                 )}
               </div>
               <div className="text-right text-xs tabular-nums text-muted-foreground">
-                <p>{fmt(s.startTime)}</p>
-                <p className="opacity-60">→ {fmt(s.endTime)}</p>
+                <p>{formatDate(s.startTime)}</p>
+                <p className="opacity-60">→ {formatDate(s.endTime)}</p>
               </div>
             </li>
           ))}

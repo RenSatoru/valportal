@@ -5,6 +5,7 @@ import { agentsQuery, weaponsQuery } from "@/lib/api/queries";
 import { PageHeader } from "@/components/site/page-header";
 import { X } from "lucide-react";
 import type { Agent, Weapon } from "@/lib/api/types";
+import { formatNumber } from "@/lib/format";
 
 export const Route = createFileRoute("/compare")({
   head: () => ({
@@ -85,7 +86,7 @@ function CompareWeapons() {
   const [picks, setPicks] = useState<string[]>([]);
   const selected = picks.map((p) => data?.find((w) => w.uuid === p)).filter(Boolean) as Weapon[];
 
-  const stat = (s?: number) => (s !== undefined ? s.toLocaleString() : "—");
+  const stat = (s?: number) => (s !== undefined ? formatNumber(s) : "—");
 
   return (
     <div>

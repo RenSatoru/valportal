@@ -67,6 +67,7 @@ export function ItemCard({
       <button
         onClick={(e) => {
           e.preventDefault();
+          e.stopPropagation();
           toggle({ kind, uuid, name, image });
         }}
         aria-label={fav ? "Remove favorite" : "Add favorite"}

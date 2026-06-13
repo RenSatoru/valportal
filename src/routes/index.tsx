@@ -3,15 +3,18 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { Suspense } from "react";
 import {
   agentsQuery,
+  buddiesQuery,
   weaponsQuery,
   skinsQuery,
   mapsQuery,
   playerCardsQuery,
   spraysQuery,
-  buddiesQuery,
+  titlesQuery,
+  seasonsQuery,
 } from "@/lib/api/queries";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { useRecentlyViewed } from "@/hooks/use-recently-viewed";
+import { formatNumber } from "@/lib/format";
 import { KIND_TO_ROUTE } from "@/lib/routes";
 
 export const Route = createFileRoute("/")({
@@ -37,6 +40,8 @@ export const Route = createFileRoute("/")({
     context.queryClient.ensureQueryData(playerCardsQuery());
     context.queryClient.ensureQueryData(spraysQuery());
     context.queryClient.ensureQueryData(buddiesQuery());
+    context.queryClient.ensureQueryData(titlesQuery());
+    context.queryClient.ensureQueryData(seasonsQuery());
   },
   component: Home,
 });
@@ -130,6 +135,8 @@ interface Card {
     | typeof playerCardsQuery
     | typeof spraysQuery
     | typeof buddiesQuery
+    | typeof titlesQuery
+    | typeof seasonsQuery
   >;
   image: (data: any) => string | null | undefined;
   accent?: boolean;
@@ -189,6 +196,20 @@ function Categories() {
       query: buddiesQuery(),
       image: (d) => d?.find((b: any) => b.displayIcon)?.displayIcon,
     },
+    {
+      kind: "titles",
+      label: "Player Titles",
+      to: "/titles",
+      query: titlesQuery(),
+      image: () => "https://media.valorant-api.com/playercards/1711d20d-4b1c-c64a-14be-d4ae58a457c6/largeart.png",
+    },
+    {
+      kind: "seasons",
+      label: "Seasons",
+      to: "/seasons",
+      query: seasonsQuery(),
+      image: () => "https://media.valorant-api.com/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319/splash.png",
+    },
   ];
 
   return (
@@ -223,7 +244,7 @@ function CategoryCard({ card }: { card: Card }) {
           <div>
             <h3 className="font-display text-xl font-bold tracking-wide">{card.label}</h3>
             <p className="mt-1 text-xs text-muted-foreground">
-              {count.toLocaleString()} items
+              {formatNumber(count)} items
             </p>
           </div>
           <ArrowRight className="size-5 text-primary transition-transform group-hover:translate-x-1" />
@@ -236,7 +257,7 @@ function CategoryCard({ card }: { card: Card }) {
 function CategorySkeleton() {
   return (
     <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-      {Array.from({ length: 7 }).map((_, i) => (
+      {Array.from({ length: 9 }).map((_, i) => (
         <div
           key={i}
           className="aspect-[4/5] animate-pulse rounded-xl border border-border/60 bg-surface"

@@ -5,6 +5,7 @@ import { Heart } from "lucide-react";
 import { useFavorites } from "@/hooks/use-favorites";
 import { useTrackView } from "@/hooks/use-recently-viewed";
 import { ErrorState } from "@/components/site/error-state";
+import { formatNumber } from "@/lib/format";
 
 export const Route = createFileRoute("/weapons/$uuid")({
   loader: ({ context, params }) => context.queryClient.ensureQueryData(weaponQuery(params.uuid)),
@@ -52,7 +53,7 @@ function WeaponDetail() {
           )}
           <h1 className="mt-2 font-display text-5xl font-extrabold tracking-tight">{weapon.displayName}</h1>
           {weapon.shopData?.cost ? (
-            <p className="mt-3 font-display text-2xl text-accent">{weapon.shopData.cost.toLocaleString()}¢</p>
+            <p className="mt-3 font-display text-2xl text-accent">{formatNumber(weapon.shopData.cost)}¢</p>
           ) : (
             <p className="mt-3 text-muted-foreground">Free</p>
           )}
