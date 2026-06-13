@@ -108,6 +108,3 @@ function AgentsPage() {
     </div>
   );
 }
-
-// re-export Link so we keep the import in case of future use
-export { Link };
