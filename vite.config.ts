@@ -7,6 +7,9 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  // Required for self-hosted deploys (Vercel, etc.). Lovable enables Nitro automatically;
+  // outside Lovable it is skipped unless forced on. Vercel is auto-detected at build time.
+  nitro: true,
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
