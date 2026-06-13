@@ -3,6 +3,7 @@ import { useFavorites } from "@/hooks/use-favorites";
 import { PageHeader } from "@/components/site/page-header";
 import { Heart, Trash2 } from "lucide-react";
 import { EmptyState } from "@/components/site/error-state";
+import { KIND_TO_ROUTE } from "@/lib/routes";
 
 export const Route = createFileRoute("/favorites")({
   head: () => ({

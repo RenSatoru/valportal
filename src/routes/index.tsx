@@ -12,6 +12,7 @@ import {
 } from "@/lib/api/queries";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { useRecentlyViewed } from "@/hooks/use-recently-viewed";
+import { KIND_TO_ROUTE } from "@/lib/routes";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -255,8 +256,8 @@ function RecentlyViewedSection() {
         {items.map((it) => (
           <Link
             key={`${it.kind}-${it.uuid}`}
-            to={`/${it.kind}/$uuid`}
-            params={{ uuid: it.uuid }}
+            to={KIND_TO_ROUTE[it.kind] as never}
+            params={{ uuid: it.uuid } as never}
             className="group block overflow-hidden rounded-lg border border-border/60 bg-surface transition-colors hover:border-primary/60"
           >
             <div className="aspect-square bg-background/40 p-2">
