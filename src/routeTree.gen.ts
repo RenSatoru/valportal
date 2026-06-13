@@ -9,38 +9,386 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WeaponsRouteImport } from './routes/weapons'
+import { Route as TitlesRouteImport } from './routes/titles'
+import { Route as SpraysRouteImport } from './routes/sprays'
+import { Route as SkinsRouteImport } from './routes/skins'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SeasonsRouteImport } from './routes/seasons'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as PlayerCardsRouteImport } from './routes/player-cards'
+import { Route as MapsRouteImport } from './routes/maps'
+import { Route as FavoritesRouteImport } from './routes/favorites'
+import { Route as CompareRouteImport } from './routes/compare'
+import { Route as BuddiesRouteImport } from './routes/buddies'
+import { Route as AgentsRouteImport } from './routes/agents'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as WeaponsUuidRouteImport } from './routes/weapons.$uuid'
+import { Route as SpraysUuidRouteImport } from './routes/sprays.$uuid'
+import { Route as SkinsUuidRouteImport } from './routes/skins.$uuid'
+import { Route as PlayerCardsUuidRouteImport } from './routes/player-cards.$uuid'
+import { Route as MapsUuidRouteImport } from './routes/maps.$uuid'
+import { Route as BuddiesUuidRouteImport } from './routes/buddies.$uuid'
+import { Route as AgentsUuidRouteImport } from './routes/agents.$uuid'
 
+const WeaponsRoute = WeaponsRouteImport.update({
+  id: '/weapons',
+  path: '/weapons',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TitlesRoute = TitlesRouteImport.update({
+  id: '/titles',
+  path: '/titles',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SpraysRoute = SpraysRouteImport.update({
+  id: '/sprays',
+  path: '/sprays',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SkinsRoute = SkinsRouteImport.update({
+  id: '/skins',
+  path: '/skins',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeasonsRoute = SeasonsRouteImport.update({
+  id: '/seasons',
+  path: '/seasons',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlayerCardsRoute = PlayerCardsRouteImport.update({
+  id: '/player-cards',
+  path: '/player-cards',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MapsRoute = MapsRouteImport.update({
+  id: '/maps',
+  path: '/maps',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FavoritesRoute = FavoritesRouteImport.update({
+  id: '/favorites',
+  path: '/favorites',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareRoute = CompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BuddiesRoute = BuddiesRouteImport.update({
+  id: '/buddies',
+  path: '/buddies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgentsRoute = AgentsRouteImport.update({
+  id: '/agents',
+  path: '/agents',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WeaponsUuidRoute = WeaponsUuidRouteImport.update({
+  id: '/$uuid',
+  path: '/$uuid',
+  getParentRoute: () => WeaponsRoute,
+} as any)
+const SpraysUuidRoute = SpraysUuidRouteImport.update({
+  id: '/$uuid',
+  path: '/$uuid',
+  getParentRoute: () => SpraysRoute,
+} as any)
+const SkinsUuidRoute = SkinsUuidRouteImport.update({
+  id: '/$uuid',
+  path: '/$uuid',
+  getParentRoute: () => SkinsRoute,
+} as any)
+const PlayerCardsUuidRoute = PlayerCardsUuidRouteImport.update({
+  id: '/$uuid',
+  path: '/$uuid',
+  getParentRoute: () => PlayerCardsRoute,
+} as any)
+const MapsUuidRoute = MapsUuidRouteImport.update({
+  id: '/$uuid',
+  path: '/$uuid',
+  getParentRoute: () => MapsRoute,
+} as any)
+const BuddiesUuidRoute = BuddiesUuidRouteImport.update({
+  id: '/$uuid',
+  path: '/$uuid',
+  getParentRoute: () => BuddiesRoute,
+} as any)
+const AgentsUuidRoute = AgentsUuidRouteImport.update({
+  id: '/$uuid',
+  path: '/$uuid',
+  getParentRoute: () => AgentsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/agents': typeof AgentsRouteWithChildren
+  '/buddies': typeof BuddiesRouteWithChildren
+  '/compare': typeof CompareRoute
+  '/favorites': typeof FavoritesRoute
+  '/maps': typeof MapsRouteWithChildren
+  '/player-cards': typeof PlayerCardsRouteWithChildren
+  '/search': typeof SearchRoute
+  '/seasons': typeof SeasonsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/skins': typeof SkinsRouteWithChildren
+  '/sprays': typeof SpraysRouteWithChildren
+  '/titles': typeof TitlesRoute
+  '/weapons': typeof WeaponsRouteWithChildren
+  '/agents/$uuid': typeof AgentsUuidRoute
+  '/buddies/$uuid': typeof BuddiesUuidRoute
+  '/maps/$uuid': typeof MapsUuidRoute
+  '/player-cards/$uuid': typeof PlayerCardsUuidRoute
+  '/skins/$uuid': typeof SkinsUuidRoute
+  '/sprays/$uuid': typeof SpraysUuidRoute
+  '/weapons/$uuid': typeof WeaponsUuidRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/agents': typeof AgentsRouteWithChildren
+  '/buddies': typeof BuddiesRouteWithChildren
+  '/compare': typeof CompareRoute
+  '/favorites': typeof FavoritesRoute
+  '/maps': typeof MapsRouteWithChildren
+  '/player-cards': typeof PlayerCardsRouteWithChildren
+  '/search': typeof SearchRoute
+  '/seasons': typeof SeasonsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/skins': typeof SkinsRouteWithChildren
+  '/sprays': typeof SpraysRouteWithChildren
+  '/titles': typeof TitlesRoute
+  '/weapons': typeof WeaponsRouteWithChildren
+  '/agents/$uuid': typeof AgentsUuidRoute
+  '/buddies/$uuid': typeof BuddiesUuidRoute
+  '/maps/$uuid': typeof MapsUuidRoute
+  '/player-cards/$uuid': typeof PlayerCardsUuidRoute
+  '/skins/$uuid': typeof SkinsUuidRoute
+  '/sprays/$uuid': typeof SpraysUuidRoute
+  '/weapons/$uuid': typeof WeaponsUuidRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/agents': typeof AgentsRouteWithChildren
+  '/buddies': typeof BuddiesRouteWithChildren
+  '/compare': typeof CompareRoute
+  '/favorites': typeof FavoritesRoute
+  '/maps': typeof MapsRouteWithChildren
+  '/player-cards': typeof PlayerCardsRouteWithChildren
+  '/search': typeof SearchRoute
+  '/seasons': typeof SeasonsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/skins': typeof SkinsRouteWithChildren
+  '/sprays': typeof SpraysRouteWithChildren
+  '/titles': typeof TitlesRoute
+  '/weapons': typeof WeaponsRouteWithChildren
+  '/agents/$uuid': typeof AgentsUuidRoute
+  '/buddies/$uuid': typeof BuddiesUuidRoute
+  '/maps/$uuid': typeof MapsUuidRoute
+  '/player-cards/$uuid': typeof PlayerCardsUuidRoute
+  '/skins/$uuid': typeof SkinsUuidRoute
+  '/sprays/$uuid': typeof SpraysUuidRoute
+  '/weapons/$uuid': typeof WeaponsUuidRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/agents'
+    | '/buddies'
+    | '/compare'
+    | '/favorites'
+    | '/maps'
+    | '/player-cards'
+    | '/search'
+    | '/seasons'
+    | '/sitemap.xml'
+    | '/skins'
+    | '/sprays'
+    | '/titles'
+    | '/weapons'
+    | '/agents/$uuid'
+    | '/buddies/$uuid'
+    | '/maps/$uuid'
+    | '/player-cards/$uuid'
+    | '/skins/$uuid'
+    | '/sprays/$uuid'
+    | '/weapons/$uuid'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/agents'
+    | '/buddies'
+    | '/compare'
+    | '/favorites'
+    | '/maps'
+    | '/player-cards'
+    | '/search'
+    | '/seasons'
+    | '/sitemap.xml'
+    | '/skins'
+    | '/sprays'
+    | '/titles'
+    | '/weapons'
+    | '/agents/$uuid'
+    | '/buddies/$uuid'
+    | '/maps/$uuid'
+    | '/player-cards/$uuid'
+    | '/skins/$uuid'
+    | '/sprays/$uuid'
+    | '/weapons/$uuid'
+  id:
+    | '__root__'
+    | '/'
+    | '/agents'
+    | '/buddies'
+    | '/compare'
+    | '/favorites'
+    | '/maps'
+    | '/player-cards'
+    | '/search'
+    | '/seasons'
+    | '/sitemap.xml'
+    | '/skins'
+    | '/sprays'
+    | '/titles'
+    | '/weapons'
+    | '/agents/$uuid'
+    | '/buddies/$uuid'
+    | '/maps/$uuid'
+    | '/player-cards/$uuid'
+    | '/skins/$uuid'
+    | '/sprays/$uuid'
+    | '/weapons/$uuid'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AgentsRoute: typeof AgentsRouteWithChildren
+  BuddiesRoute: typeof BuddiesRouteWithChildren
+  CompareRoute: typeof CompareRoute
+  FavoritesRoute: typeof FavoritesRoute
+  MapsRoute: typeof MapsRouteWithChildren
+  PlayerCardsRoute: typeof PlayerCardsRouteWithChildren
+  SearchRoute: typeof SearchRoute
+  SeasonsRoute: typeof SeasonsRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SkinsRoute: typeof SkinsRouteWithChildren
+  SpraysRoute: typeof SpraysRouteWithChildren
+  TitlesRoute: typeof TitlesRoute
+  WeaponsRoute: typeof WeaponsRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/weapons': {
+      id: '/weapons'
+      path: '/weapons'
+      fullPath: '/weapons'
+      preLoaderRoute: typeof WeaponsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/titles': {
+      id: '/titles'
+      path: '/titles'
+      fullPath: '/titles'
+      preLoaderRoute: typeof TitlesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sprays': {
+      id: '/sprays'
+      path: '/sprays'
+      fullPath: '/sprays'
+      preLoaderRoute: typeof SpraysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/skins': {
+      id: '/skins'
+      path: '/skins'
+      fullPath: '/skins'
+      preLoaderRoute: typeof SkinsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seasons': {
+      id: '/seasons'
+      path: '/seasons'
+      fullPath: '/seasons'
+      preLoaderRoute: typeof SeasonsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/player-cards': {
+      id: '/player-cards'
+      path: '/player-cards'
+      fullPath: '/player-cards'
+      preLoaderRoute: typeof PlayerCardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/maps': {
+      id: '/maps'
+      path: '/maps'
+      fullPath: '/maps'
+      preLoaderRoute: typeof MapsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/favorites': {
+      id: '/favorites'
+      path: '/favorites'
+      fullPath: '/favorites'
+      preLoaderRoute: typeof FavoritesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare': {
+      id: '/compare'
+      path: '/compare'
+      fullPath: '/compare'
+      preLoaderRoute: typeof CompareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/buddies': {
+      id: '/buddies'
+      path: '/buddies'
+      fullPath: '/buddies'
+      preLoaderRoute: typeof BuddiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agents': {
+      id: '/agents'
+      path: '/agents'
+      fullPath: '/agents'
+      preLoaderRoute: typeof AgentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,22 +396,150 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/weapons/$uuid': {
+      id: '/weapons/$uuid'
+      path: '/$uuid'
+      fullPath: '/weapons/$uuid'
+      preLoaderRoute: typeof WeaponsUuidRouteImport
+      parentRoute: typeof WeaponsRoute
+    }
+    '/sprays/$uuid': {
+      id: '/sprays/$uuid'
+      path: '/$uuid'
+      fullPath: '/sprays/$uuid'
+      preLoaderRoute: typeof SpraysUuidRouteImport
+      parentRoute: typeof SpraysRoute
+    }
+    '/skins/$uuid': {
+      id: '/skins/$uuid'
+      path: '/$uuid'
+      fullPath: '/skins/$uuid'
+      preLoaderRoute: typeof SkinsUuidRouteImport
+      parentRoute: typeof SkinsRoute
+    }
+    '/player-cards/$uuid': {
+      id: '/player-cards/$uuid'
+      path: '/$uuid'
+      fullPath: '/player-cards/$uuid'
+      preLoaderRoute: typeof PlayerCardsUuidRouteImport
+      parentRoute: typeof PlayerCardsRoute
+    }
+    '/maps/$uuid': {
+      id: '/maps/$uuid'
+      path: '/$uuid'
+      fullPath: '/maps/$uuid'
+      preLoaderRoute: typeof MapsUuidRouteImport
+      parentRoute: typeof MapsRoute
+    }
+    '/buddies/$uuid': {
+      id: '/buddies/$uuid'
+      path: '/$uuid'
+      fullPath: '/buddies/$uuid'
+      preLoaderRoute: typeof BuddiesUuidRouteImport
+      parentRoute: typeof BuddiesRoute
+    }
+    '/agents/$uuid': {
+      id: '/agents/$uuid'
+      path: '/$uuid'
+      fullPath: '/agents/$uuid'
+      preLoaderRoute: typeof AgentsUuidRouteImport
+      parentRoute: typeof AgentsRoute
+    }
   }
 }
 
+interface AgentsRouteChildren {
+  AgentsUuidRoute: typeof AgentsUuidRoute
+}
+
+const AgentsRouteChildren: AgentsRouteChildren = {
+  AgentsUuidRoute: AgentsUuidRoute,
+}
+
+const AgentsRouteWithChildren =
+  AgentsRoute._addFileChildren(AgentsRouteChildren)
+
+interface BuddiesRouteChildren {
+  BuddiesUuidRoute: typeof BuddiesUuidRoute
+}
+
+const BuddiesRouteChildren: BuddiesRouteChildren = {
+  BuddiesUuidRoute: BuddiesUuidRoute,
+}
+
+const BuddiesRouteWithChildren =
+  BuddiesRoute._addFileChildren(BuddiesRouteChildren)
+
+interface MapsRouteChildren {
+  MapsUuidRoute: typeof MapsUuidRoute
+}
+
+const MapsRouteChildren: MapsRouteChildren = {
+  MapsUuidRoute: MapsUuidRoute,
+}
+
+const MapsRouteWithChildren = MapsRoute._addFileChildren(MapsRouteChildren)
+
+interface PlayerCardsRouteChildren {
+  PlayerCardsUuidRoute: typeof PlayerCardsUuidRoute
+}
+
+const PlayerCardsRouteChildren: PlayerCardsRouteChildren = {
+  PlayerCardsUuidRoute: PlayerCardsUuidRoute,
+}
+
+const PlayerCardsRouteWithChildren = PlayerCardsRoute._addFileChildren(
+  PlayerCardsRouteChildren,
+)
+
+interface SkinsRouteChildren {
+  SkinsUuidRoute: typeof SkinsUuidRoute
+}
+
+const SkinsRouteChildren: SkinsRouteChildren = {
+  SkinsUuidRoute: SkinsUuidRoute,
+}
+
+const SkinsRouteWithChildren = SkinsRoute._addFileChildren(SkinsRouteChildren)
+
+interface SpraysRouteChildren {
+  SpraysUuidRoute: typeof SpraysUuidRoute
+}
+
+const SpraysRouteChildren: SpraysRouteChildren = {
+  SpraysUuidRoute: SpraysUuidRoute,
+}
+
+const SpraysRouteWithChildren =
+  SpraysRoute._addFileChildren(SpraysRouteChildren)
+
+interface WeaponsRouteChildren {
+  WeaponsUuidRoute: typeof WeaponsUuidRoute
+}
+
+const WeaponsRouteChildren: WeaponsRouteChildren = {
+  WeaponsUuidRoute: WeaponsUuidRoute,
+}
+
+const WeaponsRouteWithChildren =
+  WeaponsRoute._addFileChildren(WeaponsRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AgentsRoute: AgentsRouteWithChildren,
+  BuddiesRoute: BuddiesRouteWithChildren,
+  CompareRoute: CompareRoute,
+  FavoritesRoute: FavoritesRoute,
+  MapsRoute: MapsRouteWithChildren,
+  PlayerCardsRoute: PlayerCardsRouteWithChildren,
+  SearchRoute: SearchRoute,
+  SeasonsRoute: SeasonsRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SkinsRoute: SkinsRouteWithChildren,
+  SpraysRoute: SpraysRouteWithChildren,
+  TitlesRoute: TitlesRoute,
+  WeaponsRoute: WeaponsRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
